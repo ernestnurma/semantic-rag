@@ -39,7 +39,7 @@ semantic-rag/
 
 3. **Indexing** — Vectors and metadata are upserted into a Qdrant collection with cosine similarity and payload indices.
 
-4. **Retrieval & Generation** — The Telegram bot embeds user queries, retrieves top-K chunks from Qdrant, constructs a context prompt, and generates answers with DeepSeek LLM. Supports interactive clarifications and multiple response modes.
+4. **Retrieval & Generation** — The Telegram bot embeds user queries, retrieves top-K chunks from Qdrant, constructs a context prompt, and generates answers with DeepSeek LLM. Provides concise answers by default, comprehensive answers on request, and interactive clarifications for ambiguous queries.
 
 ---
 
@@ -140,20 +140,18 @@ uv run python bot.py
 |---------|-------------|
 | `/start` | Welcome greeting and bot capabilities |
 | `/help` | Query guide and usage instructions |
-| `/mode` | Switch response mode (`auto`, `curated`, `compact`, `comprehensive`) |
 | `/clear` | Reset conversation history and clarification state |
-| `/status` | Qdrant connection status, vector count, model info, active mode |
+| `/status` | Qdrant connection status, vector count, and model info |
 
 ---
 
-## Response Modes
+## Response Behavior
 
-| Mode | Behavior |
-|------|----------|
-| **auto** | Balanced — adapts to query complexity |
-| **curated** | Structured output with concise explanation, custom-tailored text, and source citations |
-| **compact** | Brief direct answers |
-| **comprehensive** | Full detailed text with document chunks |
+The bot does not have selectable modes. Instead, it adapts automatically:
+
+- **Concise (default)** — Short, practical answers as if explaining to a colleague. Triggered for all regular queries.
+- **Comprehensive** — Detailed, structured answers with full context and source citations. Triggered when the user includes keywords like *«подробно»*, *«детально»*, *«detailed»*, etc. in their query.
+- **Interactive clarification** — When a query is broad or the retrieved documents contain multiple categories/options, the bot asks 1–3 clarifying questions before answering.
 
 ---
 
