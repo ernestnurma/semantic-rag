@@ -1,0 +1,44 @@
+# ── Secrets & Environment ──
+.env
+.env.*
+!.env.example
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ── Virtual Environments ──
+.venv/
+venv/
+env/
+
+# ── uv ──
+.python-version
+
+# ── IDE / Editors ──
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Qdrant local data ──
+qdrant_storage/
+
+# ── Logs & Temp ──
+*.log
+tmp/

@@ -1,0 +1,15 @@
+[project]
+name = "telegram-bot"
+version = "0.1.0"
+description = "Telegram Bot and RAG Inference Engine for corporate document Q&A"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "truststore>=0.8.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "qdrant-client>=1.7.0",
+    "openai>=1.0.0",
+    "python-telegram-bot>=20.0",
+]
+

@@ -1,0 +1,12 @@
+[project]
+name = "embedding"
+version = "0.1.0"
+description = "Embedding and Qdrant indexing pipeline for corporate Markdown documents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "truststore>=0.8.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "qdrant-client>=1.7.0",
+]
