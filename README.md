@@ -69,6 +69,24 @@ docker run -d --name qdrant -p 6333:6333 -p 6334:6334 qdrant/qdrant
 
 ---
 
+## Data Requirements
+
+> [!IMPORTANT]
+> **The data fed into this application must be cleaned and ready to use for RAG.**
+
+The ingestion pipeline assumes input Markdown files are **pre-processed and production-ready**. It does **not** perform any data cleaning, normalization, or deduplication. Before indexing, ensure your documents meet the following criteria:
+
+- **Clean Markdown formatting** — well-structured headings (H1–H6), properly formatted tables, and no broken/malformed syntax.
+- **No duplicate content** — redundant or repeated documents should be removed before ingestion to avoid polluting retrieval results.
+- **Accurate and up-to-date** — outdated, draft, or irrelevant documents will degrade answer quality since the LLM treats all retrieved content as authoritative.
+- **Consistent directory structure** — files should be organized by `Department/DocumentType/` so that metadata (department, doc type) is correctly extracted from file paths.
+- **UTF-8 encoding** — all files must be valid UTF-8 text.
+- **No binary or non-text content** — images, PDFs, and other binary assets are not supported; convert them to Markdown first.
+
+Poor data quality will directly impact retrieval relevance and generated answer accuracy. Invest time in data preparation before running the indexing pipeline.
+
+---
+
 ## Quick Start
 
 ### 1. Configure environment
