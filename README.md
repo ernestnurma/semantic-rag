@@ -43,6 +43,17 @@ semantic-rag/
 
 ---
 
+## Models & Algorithms
+
+| Component | Technology | Details |
+|-----------|-----------|---------|
+| **Embedding** | [Voyage AI](https://www.voyageai.com/) — `voyage-4` | 1024-dimensional dense vectors; batched requests (batch size 64) with automatic retry and exponential backoff on rate limits (HTTP 429) |
+| **Vector Search** | [Qdrant](https://qdrant.tech/) — Cosine Similarity | HNSW-indexed approximate nearest neighbor search; payload keyword indices on `department`, `doc_type`, `file_path`, `doc_title` for filtered retrieval; deterministic UUID point IDs for idempotent upserts |
+| **LLM (Generation)** | [DeepSeek](https://www.deepseek.com/) — `deepseek-chat` | Accessed via OpenAI-compatible API; temperature 0.1–0.2 depending on task (clarification vs. answer); context window filled with top-K retrieved chunks formatted as structured source blocks |
+| **Chunking** | Custom semantic Markdown chunker | Splits by heading hierarchy (H1–H6 as section boundaries), preserves tables as atomic units, paragraph-level splitting with configurable overlap (default 150 chars); each chunk tagged with breadcrumb path, department, and document metadata |
+
+---
+
 ## Prerequisites
 
 - **Python** ≥ 3.10
